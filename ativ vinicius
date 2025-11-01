@@ -1,0 +1,172 @@
+#questão ver
+'''
+def calcular_total_vendas(dados_vendas):
+   
+    resultado = {}
+
+    
+    for vendedor, vendas in dados_vendas.items():
+     
+        total = sum(vendas)
+
+        resultado[vendedor] = total
+
+    return resultado
+
+vendas_semanais = {}
+
+quantidade_vendedores = int(input("Quantos vendedores deseja cadastrar? "))
+
+for i in range(quantidade_vendedores):
+    nome = input(f"\nDigite o nome do vendedor {i+1}: ")
+    vendas = []
+
+    print(f"Digite as vendas de {nome} de segunda a sexta-feira:")
+    for dia in ["segunda", "terça", "quarta", "quinta", "sexta"]:
+        valor = float(input(f"{dia.capitalize()}: R$ "))
+        vendas.append(valor)
+
+    vendas_semanais[nome] = vendas
+    
+totais = calcular_total_vendas(vendas_semanais)
+
+print("\nTotal de vendas da semana:")
+for vendedor, total in totais.items():
+    print(f"{vendedor}: R$ {total:.2f}")
+'''
+
+#questão roxa
+'''
+def contar_por_categoria(lista_produtos):
+    contagem = {}
+
+    for produto in lista_produtos:
+        categoria = produto["categoria"]
+
+        if categoria in contagem:
+            contagem[categoria] += 1
+        else:
+            contagem[categoria] = 1
+
+    return contagem
+
+
+produtos = []
+
+quantidade = int(input("Quantos produtos deseja cadastrar? "))
+
+for i in range(quantidade):
+    nome = input(f"\nDigite o nome do produto {i+1}: ")
+    categoria = input("Digite a categoria do produto: ")
+
+    produtos.append({"nome": nome, "categoria": categoria})
+
+
+resultado = contar_por_categoria(produtos)
+
+print("\nQuantidade de produtos por categoria:")
+for categoria, total in resultado.items():
+    print(f"{categoria}: {total}")
+'''
+
+#questão verde limão
+'''
+def calcular_medias(dicionario_notas):
+    medias = {}
+
+    for aluno, notas in dicionario_notas.items():
+        media = sum(notas) / len(notas)
+        medias[aluno] = media
+
+    return medias
+
+notas_alunos = {}
+
+quantidade_alunos = int(input("Quantos alunos deseja cadastrar? "))
+
+for i in range(quantidade_alunos):
+    nome = input(f"\nDigite o nome do aluno {i+1}: ")
+    notas = []
+
+    quantidade_notas = int(input(f"Quantas notas deseja cadastrar para {nome}? "))
+
+    for j in range(quantidade_notas):
+        nota = float(input(f"Digite a nota {j+1}: "))
+        notas.append(nota)
+
+    notas_alunos[nome] = notas
+
+medias_finais = calcular_medias(notas_alunos)
+
+print("\nMédia de notas dos alunos:")
+for aluno, media in medias_finais.items():
+    print(f"{aluno}: {media:.2f}")
+'''
+
+#questão vermelha
+'''
+def gerenciar_tarefas(banco_tarefas, acao, dados):
+    if acao == "adicionar":
+        id_tarefa = dados["id"]
+        descricao = dados["descricao"]
+        banco_tarefas[id_tarefa] = {"descricao": descricao, "concluida": False}
+
+    elif acao == "concluir":
+        id_tarefa = dados["id"]
+        if id_tarefa in banco_tarefas:
+            banco_tarefas[id_tarefa]["concluida"] = True
+
+    elif acao == "excluir":
+        id_tarefa = dados["id"]
+        if id_tarefa in banco_tarefas:
+            del banco_tarefas[id_tarefa]
+
+    elif acao == "listar":
+        tarefas_pendentes = []
+        for tarefa in banco_tarefas.values():
+            if not tarefa["concluida"]:
+                tarefas_pendentes.append(tarefa["descricao"])
+        return tarefas_pendentes
+
+tarefas = {}
+
+quantas = int(input("Quantas tarefas você quer adicionar? "))
+
+for i in range(quantas):
+    id_tarefa = int(input(f"\nDigite o ID da tarefa {i+1}: "))
+    descricao = input("Digite a descrição da tarefa: ")
+    gerenciar_tarefas(tarefas, "adicionar", {"id": id_tarefa, "descricao": descricao})
+
+id_concluir = int(input("\nDigite o ID de uma tarefa que já foi concluída: "))
+gerenciar_tarefas(tarefas, "concluir", {"id": id_concluir})
+
+id_excluir = int(input("Digite o ID de uma tarefa que você quer excluir: "))
+gerenciar_tarefas(tarefas, "excluir", {"id": id_excluir})
+
+print("\nTarefas pendentes:")
+pendentes = gerenciar_tarefas(tarefas, "listar", {})
+if pendentes:
+    for tarefa in pendentes:
+        print(f"- {tarefa}")
+else:
+    print("Nenhuma tarefa pendente.")
+'''
+
+
+def maior_lista(lista):
+    maior = []  
+    for numero in lista:
+        if numero > maior:
+            maior = numero
+    return maior
+
+numeros = []
+
+print("Digite 4 números")
+
+for i in range(4):
+    num = int(input(f"Digite o {i+1}º número: "))
+    numeros.append(num)
+
+maior_valor = maior_lista(numeros)
+print(f"O maior número digitado é: {maior_valor}")
